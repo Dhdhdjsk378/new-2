@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OpenRanker — Real API SEO Platform</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="mark">▣</span><span>OpenRanker</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#app">Live app</a>
+    <a href="#integrations">Integrations</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="connect" href="#connections">Connect real data</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Real API connections only</p>
+      <h1>Connect real data first</h1>
+      <p class="lead">This version blocks fake results. Add your backend/API endpoints in Connections, then run a live scan. Empty states stay empty until a real response arrives.</p>
+      <div class="actions">
+        <a class="primary" href="#app">Open live app</a>
+        <a class="secondary" href="#connections">Add API</a>
+      </div>
+    </div>
+    <div class="heroCard">
+      <div class="terminal">
+        <span></span><span></span><span></span>
+        <h3>Live workflow</h3>
+        <p>URL → Crawl → Keywords → Article → Analytics → Publish</p>
+        <div class="steps"><b>Scan</b><b>Rank</b><b>Draft</b><b>Publish</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <article><h3>Live content score</h3><p>Uses your crawler endpoint or article response.</p></article>
+    <article><h3>Real content calendar</h3><p>Schedule approved articles only.</p></article>
+    <article><h3>Live publishing</h3><p>Publish through WordPress, Blogger, GitHub, or webhook.</p></article>
+  </section>
+
+  <section class="app" id="app">
+    <aside>
+      <div class="sideBrand"><span class="mark small">▣</span><b>OpenRanker</b></div>
+      <button class="tab active" data-panel="dashboard">Dashboard</button>
+      <button class="tab" data-panel="connections" id="connections">Connections</button>
+      <button class="tab" data-panel="discovery">Discovery</button>
+      <button class="tab" data-panel="editor">Editor</button>
+      <button class="tab" data-panel="calendar">Calendar</button>
+      <button class="tab" data-panel="analytics">Analytics</button>
+      <button class="tab" data-panel="publish">Publish</button>
+    </aside>
+
+    <section class="work">
+      <div class="runbar">
+        <input id="targetUrl" value="https://example.com" placeholder="https://yourwebsite.com">
+        <button id="runBtn">Run live workflow</button>
+        <button id="saveBtn" class="soft">Save connections</button>
+      </div>
+      <div id="notice" class="notice">Add your real API connections, then run a workflow.</div>
+
+      <div id="panel-dashboard" class="panel active">
+        <h2>Dashboard</h2>
+        <div class="metrics">
+          <div><span>Site title</span><strong id="siteTitle">No real scan yet</strong></div>
+          <div><span>Pages</span><strong id="pageCount">0</strong></div>
+          <div><span>Keywords</span><strong id="keywordCount">0</strong></div>
+          <div><span>Issues</span><strong id="issueCount">0</strong></div>
+        </div>
+        <div class="cards">
+          <article><h3>Latest scan summary</h3><p id="summary">No live crawl result yet.</p></article>
+          <article><h3>Content score</h3><div class="score" id="score">—</div></article>
+        </div>
+      </div>
+
+      <div id="panel-connections" class="panel">
+        <h2>Real API connections</h2>
+        <p class="muted">Use your Cloudflare Worker backend. Do not paste Supabase service keys here.</p>
+        <div class="formgrid">
+          <label>API base URL<input id="apiBase" placeholder="https://seo-api-platform.tupyup71.workers.dev"></label>
+          <label>Bearer token / API key<input id="apiKey" type="password" placeholder="Required"></label>
+          <label>Site crawler endpoint<input id="scanEp" value="/api/scan"></label>
+          <label>Keyword endpoint<input id="keywordEp" value="/api/keywords"></label>
+          <label>Article endpoint<input id="articleEp" value="/api/article"></label>
+          <label>Analytics endpoint<input id="analyticsEp" value="/api/analytics"></label>
+          <label>Publish endpoint<input id="publishEp" value="/api/publish"></label>
+        </div>
+        <pre class="expected">POST /api/scan
+Request: { "url": "https://example.com" }
+Response: { "siteTitle": "...", "summary": "...", "pages": [{"url":"...","title":"..."}], "issues": [{"severity":"high","message":"..."}] }
+
+POST /api/keywords
+Request: { "url": "https://example.com" }
+Response: { "keywords": [{"keyword":"...", "intent":"...", "difficulty": 12, "volume": 240}] }
+
+POST /api/article
+Request: { "url": "https://example.com", "keyword": "..." }
+Response: { "article": {"title":"...", "content":"...", "status":"draft"} }</pre>
+      </div>
+
+      <div id="panel-discovery" class="panel">
+        <h2>Discovery</h2><div class="box"><h3>Keyword opportunities</h3><div id="keywords" class="empty">Run a live workflow to discover keywords.</div></div>
+      </div>
+
+      <div id="panel-editor" class="panel">
+        <h2>Editor</h2>
+        <div class="box">
+          <input id="manualKeyword" placeholder="Optional keyword">
+          <button id="articleBtn">Generate draft from keyword</button>
+          <textarea id="draft" placeholder="Generated article appears here."></textarea>
+        </div>
+      </div>
+
+      <div id="panel-calendar" class="panel">
+        <h2>Calendar</h2><div id="calendar" class="empty">Generated articles will appear here.</div>
+      </div>
+
+      <div id="panel-analytics" class="panel">
+        <h2>Analytics</h2>
+        <div class="metrics">
+          <div><span>Clicks</span><strong id="clicks">—</strong></div>
+          <div><span>Impressions</span><strong id="impressions">—</strong></div>
+          <div><span>CTR</span><strong id="ctr">—</strong></div>
+          <div><span>Position</span><strong id="position">—</strong></div>
+        </div>
+      </div>
+
+      <div id="panel-publish" class="panel">
+        <h2>Publish</h2>
+        <div class="box">
+          <label>Platform<select id="platform"><option value="github">GitHub</option><option value="wordpress">WordPress</option><option value="blogger">Blogger</option></select></label>
+          <label>Title<input id="pubTitle" placeholder="Article title"></label>
+          <label>Content<textarea id="pubContent" placeholder="Article content"></textarea></label>
+          <button id="publishBtn">Publish live</button>
+          <pre id="publishResult">No publish request yet.</pre>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="info" id="integrations"><h2>Integrations</h2><div class="logos"><span>Cloudflare Workers</span><span>Supabase</span><span>GitHub API</span><span>WordPress REST</span><span>Blogger API</span><span>Google APIs</span></div></section>
+  <section class="info" id="pricing"><h2>Pricing</h2><p class="muted">Built for free tiers first. Usage depends on provider limits.</p></section>
+  <section class="info" id="faq"><h2>FAQ</h2><details><summary>Why do I need Cloudflare?</summary><p>Secret keys cannot live in Netlify frontend code. Cloudflare stores secrets safely.</p></details></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
